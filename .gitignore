@@ -2,7 +2,7 @@ __pycache__/
 *.pyc
 *.zip
 .DS_Store
-# Omat kuvat ja asetukset eivät kuulu repoon
+# Personal photos and settings do not belong in the repo
 *.jpg
 *.jpeg
 *.heic

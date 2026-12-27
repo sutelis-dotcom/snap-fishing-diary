@@ -1,46 +1,49 @@
-# Snap Fishing Diary: kalapäiväkirja-skilli Claudelle
+# Snap Fishing Diary: a fishing diary skill for Claude
 
-Lähetä Claudelle kalakuva, niin saalis kirjautuu omaan Google Sheets -taulukkoosi. Claude tunnistaa lajin ja lukee kuvasta ajan ja sijainnin. Niiden perusteella se hakee paikan nimen, sään, kuun vaiheen ja veden syvyyden.
+> 🇫🇮 **Made especially for Finland.** Weather comes from the Finnish Meteorological Institute's stations and water depth from the Finnish Transport and Communications Agency Traficom. The skill also works elsewhere, but with modelled weather and no water depth.
 
-- Kasakuvasta tulee yksi rivi lajia kohden ja lukumäärä.
-- Reissut-välilehti laskee saaliit reissuittain ja lajeittain.
-- Tyhjätkin reissut voi kirjata.
+Send Claude a photo of a fish, and the catch is logged in your own Google Sheets spreadsheet. Claude identifies the species and reads the time and location from the photo. It then uses them to look up the place name, weather, moon phase and water depth.
 
-## Käyttöönotto
+- A photo of the whole catch becomes one row per species, with a count.
+- The Trips tab adds up the catch by trip and by species.
+- You can log trips without a catch too.
 
-1. **Lisää skilli.**
-   - claude.ai: pakkaa kansio `kalapaivakirja` zip-tiedostoksi (`zip -r kalapaivakirja.zip kalapaivakirja`) ja lataa se skillien asetuksissa.
-   - Claude Code: kopioi kansio `kalapaivakirja` kansioon `~/.claude/skills/`.
-2. **Yhdistä Google Drive ja Google Sheets** Clauden yhteyksissä.
-3. **Salli verkko-osoitteet**, jos Clauden ympäristö rajoittaa verkkoa:
-   `nominatim.openstreetmap.org`, `opendata.fmi.fi`, `api.open-meteo.com`, `archive-api.open-meteo.com` ja `julkinen.traficom.fi`.
-4. **Aloita** kirjoittamalla "Ota kalapäiväkirja käyttöön". Claude kysyy nimesi ja luo taulukon.
+## Setup
 
-Lähetä sen jälkeen kuva tai kirjoita esimerkiksi "Sain eilen illalla kaksi ahventa".
+1. **Add the skill.**
+   - claude.ai: zip the `fishing-diary` folder (`zip -r fishing-diary.zip fishing-diary`) and upload it in the skill settings.
+   - Claude Code: copy the `fishing-diary` folder to `~/.claude/skills/`.
+2. **Connect Google Drive and Google Sheets** in Claude's connectors.
+3. **Allow these hosts** if your Claude environment limits network access:
+   `nominatim.openstreetmap.org`, `opendata.fmi.fi`, `api.open-meteo.com`, `archive-api.open-meteo.com` and `julkinen.traficom.fi`.
+4. **Start** by writing "Set up my fishing diary". Claude asks for your name and creates the spreadsheet.
 
-## Hyvä tietää
+After that, send a photo or write something like "I caught two perch last night".
 
-- **Sijainti katoaa helposti.** Moni sovellus poistaa sijainnin kuvasta, kun sen jakaa. Claude kysyy silloin paikan.
-- **Sää** tulee Suomessa lähimmältä Ilmatieteen laitoksen asemalta. Muualla, tai jos asemaa ei löydy, se tulee Open-Meteon mallista.
-- **Veden syvyys** on karkea väli Traficomin aineistosta. Se kattaa Suomen merialueet ja osan järvistä, ja se kertoo kuvauspaikan syvyyden. Älä käytä sitä navigointiin.
-- **Koordinaatit lähtevät ulkopuolisiin palveluihin**, kun paikka, sää ja syvyys haetaan. Kalapaikkasi näkyvät myös kaikille, joille jaat taulukon.
+## Good to know
 
-## Skripti erikseen
+- **Location is easily lost.** Many apps remove the location from a photo when you share it. Claude then asks you for the place.
+- **Weather** in Finland comes from the nearest Finnish Meteorological Institute station. Elsewhere, or if no station is found, it comes from Open-Meteo's model.
+- **Water depth** is a rough range from Traficom's data. It covers Finland's sea areas and some of its lakes, and it is the depth where the photo was taken. Don't use it for navigation.
+- **Place names** are in Finnish by default.
+- **Coordinates are sent to outside services** to look up the place, weather and depth. Your fishing spots are also visible to anyone you share the spreadsheet with.
+
+## Using the script on its own
 
 ```
 pip install pillow
-python3 kalapaivakirja/scripts/kalatiedot.py kuva.jpg
-python3 kalapaivakirja/scripts/kalatiedot.py --lat 60.14 --lon 24.98 --aika "2026-07-01 12:00"
+python3 fishing-diary/scripts/catch_info.py photo.jpg
+python3 fishing-diary/scripts/catch_info.py --lat 60.14 --lon 24.98 --time "2026-07-01 12:00"
 ```
 
-## Tietolähteet
+## Data sources
 
-- Paikannimet: © [OpenStreetMapin](https://www.openstreetmap.org/copyright) tekijät (Nominatim)
-- Sää: [Ilmatieteen laitoksen avoin data](https://www.ilmatieteenlaitos.fi/avoin-data) ja [Open-Meteo](https://open-meteo.com/)
-- Syvyys: [Traficomin syvyysaineisto](https://traficom.fi/en/hydrography/hydrographic-data-services/bathymetric-data), omaan ei-kaupalliseen käyttöön
+- Place names: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (Nominatim)
+- Weather: [Finnish Meteorological Institute open data](https://en.ilmatieteenlaitos.fi/open-data) and [Open-Meteo](https://open-meteo.com/)
+- Depth: [Traficom bathymetric data](https://traficom.fi/en/hydrography/hydrographic-data-services/bathymetric-data), for personal, non-commercial use
 
-Tarkista palvelujen omat käyttöehdot, jos käytät skilliä muuhun kuin omaan päiväkirjaasi.
+Check each service's own terms if you use the skill for anything other than your own diary.
 
-## Lisenssi
+## License
 
-[MIT](LICENSE). Lisenssi koskee skilliä, ei sen hakemia tietoja, joilla on omat käyttöehtonsa.
+[MIT](LICENSE). The license covers the skill, not the data it looks up, which has its own terms.
