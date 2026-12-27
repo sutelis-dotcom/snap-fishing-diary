@@ -40,3 +40,7 @@ python3 kalapaivakirja/scripts/kalatiedot.py --lat 60.14 --lon 24.98 --aika "202
 - Syvyys: [Traficomin syvyysaineisto](https://traficom.fi/en/hydrography/hydrographic-data-services/bathymetric-data), omaan ei-kaupalliseen käyttöön
 
 Tarkista palvelujen omat käyttöehdot, jos käytät skilliä muuhun kuin omaan päiväkirjaasi.
+
+## Lisenssi
+
+[MIT](LICENSE). Lisenssi koskee skilliä, ei sen hakemia tietoja, joilla on omat käyttöehtonsa.
